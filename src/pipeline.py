@@ -85,3 +85,25 @@ def load_pipeline(path: Path = PREPROCESSOR_PATH) -> Pipeline:
     """Load a previously fitted preprocessing pipeline from disk."""
     logger.info("Loading preprocessing pipeline from %s", path)
     return joblib.load(path)
+
+
+def get_feature_names(pipeline: Pipeline) -> list[str]:
+    """Return the post-transform column names produced by a fitted pipeline.
+
+    Built by walking each fitted sub-transformer directly (numeric columns
+    pass through StandardScaler unchanged; categorical columns are expanded
+    by the inner OneHotEncoder) rather than calling the ColumnTransformer's
+    own ``get_feature_names_out``, since the ``to_object_dtype``
+    FunctionTransformer step ahead of the encoder does not implement it.
+    """
+    preprocessor: ColumnTransformer = pipeline.named_steps["preprocessor"]
+    feature_names: list[str] = []
+    for name, transformer, columns in preprocessor.transformers_:
+        if transformer == "drop":
+            continue
+        if name == "categorical":
+            onehot: OneHotEncoder = transformer.named_steps["onehot"]
+            feature_names.extend(onehot.get_feature_names_out(columns))
+        else:
+            feature_names.extend(columns)
+    return feature_names
