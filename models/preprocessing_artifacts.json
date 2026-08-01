@@ -1,0 +1,57 @@
+{
+  "numeric_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "AverageMonthlySpend",
+    "IsLongTermCustomer",
+    "AutoPayment",
+    "StreamingServicesCount",
+    "SupportServicesCount",
+    "SecurityServicesCount",
+    "HasDependents",
+    "HasPartner",
+    "PaperlessAndElectronicCheck",
+    "MonthlyChargePerTenure",
+    "LifetimeValueApprox"
+  ],
+  "categorical_features": [
+    "Gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "TenureGroup"
+  ],
+  "dropped_columns": [
+    "CustomerID",
+    "Count",
+    "Country",
+    "State",
+    "City",
+    "ZipCode",
+    "LatLong",
+    "Latitude",
+    "Longitude",
+    "ChurnValue",
+    "ChurnScore",
+    "CLTV",
+    "Churn Reason"
+  ],
+  "target_column": "Churn",
+  "target_map": {
+    "No": 0,
+    "Yes": 1
+  }
+}
