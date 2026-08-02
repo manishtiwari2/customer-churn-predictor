@@ -1,11 +1,3 @@
-"""Tests for the Phase 4 FastAPI inference service (api/app.py).
-
-Uses FastAPI's TestClient against the real trained artifacts in models/
-(best_model.pkl, preprocessor.pkl) rather than mocking src.predict, so these
-tests exercise the full request -> feature engineering -> preprocessing ->
-model -> response path exactly as it runs in production.
-"""
-
 import pytest
 from fastapi.testclient import TestClient
 

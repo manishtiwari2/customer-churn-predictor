@@ -1,12 +1,3 @@
-"""Business-driven feature engineering for the customer churn dataset.
-
-Every feature added here has a documented business motivation and expected
-direction of effect on churn - see reports/feature_engineering.md for the
-full write-up. Functions are pure (they return a new DataFrame) and are
-individually callable, so they can be reused by both the training pipeline
-and the inference API.
-"""
-
 import numpy as np
 import pandas as pd
 

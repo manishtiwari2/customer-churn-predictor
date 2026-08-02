@@ -1,10 +1,3 @@
-"""Tests for src/evaluate.py.
-
-Metrics are checked against small, hand-computable arrays; plotting
-functions are checked for the side effect of writing a figure file, using
-pytest's tmp_path so nothing is written into the real reports/figures/.
-"""
-
 import numpy as np
 import pytest
 

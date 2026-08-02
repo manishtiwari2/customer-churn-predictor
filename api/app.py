@@ -1,10 +1,3 @@
-"""FastAPI application entrypoint for the customer churn prediction service.
-
-Wires together the router defined in ``api/routes.py``. All inference logic
-lives in ``src/predict.py`` and preprocessing/feature-engineering logic lives
-in ``src/``; no business logic is duplicated here.
-"""
-
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request

@@ -1,10 +1,3 @@
-"""API route definitions for the customer churn prediction service.
-
-Request/response wiring and HTTP-level error translation only - all
-inference logic is delegated to ``src/predict.py`` and no model or
-preprocessing code is duplicated here.
-"""
-
 from fastapi import APIRouter, HTTPException
 
 from api.schemas import (

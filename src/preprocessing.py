@@ -1,11 +1,3 @@
-"""Reusable preprocessing utilities for the customer churn dataset.
-
-Functions here operate on the Phase 1 cleaned dataset
-(``data/processed/cleaned_dataset.csv``) and are shared by the offline
-training pipeline and the online inference API, so this business logic
-lives in ``src/`` rather than a notebook.
-"""
-
 import json
 from pathlib import Path
 

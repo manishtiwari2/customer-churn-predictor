@@ -1,10 +1,3 @@
-"""Tests for src/preprocessing.py and src/feature_engineering.py.
-
-These are unit tests over small, in-memory DataFrames (not the full
-dataset) so they run fast and pin down the exact behavior of each reusable
-function, independent of the real cleaned_dataset.csv.
-"""
-
 import pandas as pd
 import pytest
 
