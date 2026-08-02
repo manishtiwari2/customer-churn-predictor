@@ -6,7 +6,6 @@ they pin down the *contract* of each training/comparison function (fitted,
 predictable, ranked correctly), not the real model's performance.
 """
 
-import numpy as np
 import pandas as pd
 import pytest
 from sklearn.datasets import make_classification
@@ -76,9 +75,7 @@ def test_compare_models_ranks_by_roc_auc_descending(synthetic_data):
     weak_model = DummyClassifier(strategy="stratified", random_state=42)
     weak_model.fit(X, y)
 
-    comparison = compare_models(
-        {"RandomForest": strong_model, "Dummy": weak_model}, X, y
-    )
+    comparison = compare_models({"RandomForest": strong_model, "Dummy": weak_model}, X, y)
 
     assert list(comparison.columns) == [
         "model",

@@ -91,9 +91,7 @@ def test_predict_returns_expected_response_shape(valid_customer):
 def test_predict_batch_returns_one_result_per_customer(valid_customer):
     other_customer = dict(valid_customer, Contract="Two year", tenure=60, MonthlyCharges=20.0)
 
-    response = client.post(
-        "/predict/batch", json={"customers": [valid_customer, other_customer]}
-    )
+    response = client.post("/predict/batch", json={"customers": [valid_customer, other_customer]})
 
     assert response.status_code == 200
     results = response.json()["results"]

@@ -1,0 +1,40 @@
+[project]
+name = "customer-churn-predictor"
+version = "1.0.0"
+description = "End-to-end telecom customer churn prediction: EDA, feature engineering, model training, and a FastAPI inference service."
+requires-python = ">=3.13"
+
+[tool.black]
+line-length = 100
+target-version = ["py313"]
+extend-exclude = '''
+(
+  \.venv
+  | notebooks/.*\.ipynb
+)
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["notebooks", ".venv"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (unused imports/vars, etc.)
+    "I",   # isort (import sorting)
+    "B",   # flake8-bugbear (common bug patterns)
+    "UP",  # pyupgrade (modern Python idioms)
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line length is enforced by Black, not Ruff
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

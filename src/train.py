@@ -12,7 +12,7 @@ importance plot, and SHAP explanations.
 
 import json
 import platform
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import joblib
 import numpy as np
@@ -243,9 +243,11 @@ def save_model_metadata(
     """Persist metadata describing the selected best model for reproducibility."""
     metadata = {
         "algorithm": model_name,
-        "parameters": {k: (v if isinstance(v, (int, float, str, bool)) or v is None else str(v))
-                       for k, v in model.get_params().items()},
-        "train_date": datetime.now(timezone.utc).isoformat(),
+        "parameters": {
+            k: (v if isinstance(v, (int, float, str, bool)) or v is None else str(v))
+            for k, v in model.get_params().items()
+        },
+        "train_date": datetime.now(UTC).isoformat(),
         "evaluation_metrics": metrics,
         "selected_features": feature_names,
         "sklearn_version": sklearn.__version__,
@@ -296,7 +298,9 @@ def main() -> None:
     # specifically (Tasks 5-6 of this phase), regardless of which model wins
     # the ROC-AUC comparison, since XGBoost is the model this phase tunes.
     tuned_xgb = models["XGBoost (tuned)"]
-    plot_feature_importance(tuned_xgb, feature_names, FIGURES_DIR / "xgboost_feature_importance.png")
+    plot_feature_importance(
+        tuned_xgb, feature_names, FIGURES_DIR / "xgboost_feature_importance.png"
+    )
 
     shap_sample_size = min(SHAP_SAMPLE_SIZE, X_test.shape[0])
     rng = np.random.RandomState(RANDOM_STATE)
