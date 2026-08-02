@@ -223,11 +223,6 @@ candidates.
 Full comparison, strengths/limitations, fairness considerations, and
 monitoring/retraining guidance: [`reports/model_card.md`](reports/model_card.md).
 
-## Project Screenshots
-
-_Placeholder — add screenshots of the Swagger UI (`/docs`) and a sample
-`/predict` request/response here._
-
 ## Future Improvements
 
 - Threshold tuning against the precision-recall curve for a business-chosen

@@ -133,10 +133,3 @@ class ModelInfoResponse(BaseModel):
     feature_count: int
     sklearn_version: str
     xgboost_version: str
-
-
-class ErrorResponse(BaseModel):
-    """Structured error payload returned on validation or server errors."""
-
-    error: str
-    detail: object = None

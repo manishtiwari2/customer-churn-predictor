@@ -45,7 +45,7 @@ MODEL_METADATA_PATH: Path = MODELS_DIR / "model_metadata.json"
 
 MODEL_COMPARISON_PATH: Path = REPORTS_DIR / "model_comparison.csv"
 
-# Shared so that the future model-training phase splits data identically to
+# Shared so that model training (src/train.py) splits data identically to
 # how the fitted preprocessor in PREPROCESSOR_PATH was fit.
 RANDOM_STATE: int = int(_env("RANDOM_STATE", "42"))
 TEST_SIZE: float = float(_env("TEST_SIZE", "0.2"))
