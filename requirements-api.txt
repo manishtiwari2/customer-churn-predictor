@@ -1,0 +1,18 @@
+# Runtime dependencies for the Phase 4 production API only (api/, src/predict.py
+# and the modules it imports). A subset of requirements.txt - the notebooks/
+# EDA/plotting/dev stack (jupyter, matplotlib, seaborn, shap, ...) is not needed
+# to serve predictions and is deliberately excluded to keep the Docker image small.
+#
+# xgboost is intentionally NOT included: models/best_model.pkl (see
+# models/model_metadata.json, "algorithm": "RandomForest") is a plain
+# scikit-learn RandomForestClassifier, so loading/serving it does not need
+# xgboost - which would otherwise pull in a ~300MB CUDA (nvidia-nccl-cu12)
+# dependency for GPU support this CPU-only API never uses. If a future
+# retrain selects an XGBoost model, add xgboost back here to match.
+fastapi==0.141.1
+uvicorn==0.52.0
+pydantic==2.13.4
+pandas==3.0.5
+numpy==2.4.6
+scikit-learn==1.9.0
+joblib==1.5.3
