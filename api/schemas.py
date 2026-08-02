@@ -1,11 +1,3 @@
-"""Pydantic request/response models for the customer churn prediction API.
-
-Field names and allowed categorical values mirror the raw customer schema
-documented in ``reports/data_dictionary.md`` (post identifier/leakage-column
-drop) - the same raw fields ``src.feature_engineering.engineer_features``
-expects, so no column mapping is duplicated here.
-"""
-
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field

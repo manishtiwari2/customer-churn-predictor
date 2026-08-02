@@ -1,9 +1,5 @@
 """Reusable sklearn preprocessing pipeline for the customer churn model.
 
-The fitted pipeline built here is serialized to models/preprocessor.pkl
-(see src/split_data.py) and reused, unchanged, by both src/train.py and the
-FastAPI inference service - the same transformation must be applied in both
-places to avoid train/serve skew.
 """
 
 from pathlib import Path

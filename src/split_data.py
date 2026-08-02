@@ -1,18 +1,3 @@
-"""Phase 2 orchestration: clean -> engineer features -> validate -> split ->
-fit and save the preprocessing pipeline.
-
-Running this module end-to-end (``python -m src.split_data``) takes the
-Phase 1 cleaned dataset and produces:
-
-- ``data/processed/train.csv`` / ``data/processed/test.csv``
-- ``models/preprocessor.pkl`` (fit on the training split only)
-- ``models/preprocessing_artifacts.json``
-
-The train/test split happens *before* fitting the ColumnTransformer so that
-scaling statistics and one-hot categories are learned only from the
-training data, never from the test set.
-"""
-
 from pathlib import Path
 
 import pandas as pd

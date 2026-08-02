@@ -1,11 +1,3 @@
-"""Tests for src/predict.py.
-
-Confidence-labeling and result-shaping helpers are tested directly with
-hand-picked probabilities; predict_single/predict_batch/load_model_metadata
-are exercised against the real artifacts in models/ (like test_api.py) since
-they are thin orchestration over the fitted pipeline, not something to mock.
-"""
-
 import pytest
 
 from src.predict import (

@@ -1,10 +1,3 @@
-"""Tests for src/train.py.
-
-Uses a small synthetic classification dataset (not the real preprocessed
-churn data) so these run fast and independently of data/processed/*.csv -
-they pin down the *contract* of each training/comparison function (fitted,
-predictable, ranked correctly), not the real model's performance.
-"""
 
 import pandas as pd
 import pytest

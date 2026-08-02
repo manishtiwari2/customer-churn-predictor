@@ -1,11 +1,3 @@
-"""SHAP explainability for the tuned XGBoost churn model.
-
-Uses ``shap.TreeExplainer``, which computes exact Shapley values directly
-from the tree structure (no per-row model re-evaluation needed), so a
-summary/bar plot over a few hundred sampled rows is cheap even though SHAP
-values are computed per row under the hood.
-"""
-
 import sys
 from pathlib import Path
 

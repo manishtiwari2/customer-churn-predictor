@@ -1,15 +1,3 @@
-"""Phase 3: model training, tuning, comparison, and persistence.
-
-Reuses the Phase 2 train/test splits (``data/processed/train.csv`` /
-``test.csv``) and the already-fitted preprocessing pipeline
-(``models/preprocessor.pkl``) - no preprocessing logic is duplicated here.
-
-Running this module end-to-end (``python -m src.train``) trains four
-baseline models, tunes XGBoost, compares all candidates on the held-out test
-set, and persists the best model plus its evaluation report, feature
-importance plot, and SHAP explanations.
-"""
-
 import json
 import platform
 from datetime import UTC, datetime

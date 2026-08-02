@@ -1,9 +1,3 @@
-"""Tests for model persistence (src/train.py's save_best_model / save_model_metadata).
-
-Writes to pytest's tmp_path rather than the real models/ directory, so
-these tests never overwrite the actual trained artifacts.
-"""
-
 import json
 
 import joblib

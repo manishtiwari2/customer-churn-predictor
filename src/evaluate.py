@@ -1,20 +1,8 @@
-"""Reusable evaluation utilities for the customer churn models.
-
-Metric and plotting functions here are shared by the Phase 3 training
-pipeline (``src/train.py``) and the model-training notebook, so a model's
-evaluation is computed identically whether it runs as a script or inline in
-a notebook cell.
-"""
-
 import sys
 from pathlib import Path
 
 import matplotlib
 
-# Force a non-interactive backend for plain script runs, where the default
-# TkAgg backend can be unusable (e.g. no Tcl/Tk install). Skip this when
-# running inside a Jupyter kernel so the notebook's own inline backend
-# (set via `%matplotlib inline`) is left in place for on-screen display.
 if "ipykernel" not in sys.modules:
     matplotlib.use("Agg")
 
@@ -127,11 +115,7 @@ def plot_feature_importance(
     save_path: Path | None = FIGURES_DIR / "feature_importance.png",
     top_n: int = 20,
 ) -> Path | None:
-    """Plot and optionally save the top-N feature importances of a tree model.
 
-    Expects any estimator exposing ``feature_importances_`` (XGBoost,
-    RandomForest, DecisionTree).
-    """
     importances = pd.Series(model.feature_importances_, index=feature_names)
     top_importances = importances.sort_values(ascending=False).head(top_n)
 

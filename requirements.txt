@@ -1,12 +1,4 @@
-# Full local development environment: everything needed to run the EDA
-# notebooks and the Phase 2-3 preprocessing/training/explainability pipeline.
-# Only direct, imported dependencies are pinned here - pip resolves their
-# transitive requirements automatically. For the minimal set actually needed
-# to *serve* predictions, see requirements-api.txt. For lint/format/test
-# tooling, see requirements-dev.txt.
 
-# Core data science / ML pipeline (src/preprocessing.py, feature_engineering.py,
-# pipeline.py, train.py, predict.py)
 numpy==2.4.6
 pandas==3.0.5
 scipy==1.18.0

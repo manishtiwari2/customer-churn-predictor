@@ -1,11 +1,3 @@
-"""Project-wide paths and settings used across notebooks and scripts.
-
-Values below can be overridden via environment variables (or a local
-``.env`` file - see ``.env.example`` for every supported variable and its
-default) without touching code, e.g. to point ``MODELS_DIR``/``DATA_DIR`` at
-a mounted volume in a container, or to tweak the train/test split.
-"""
-
 import os
 from pathlib import Path
 
