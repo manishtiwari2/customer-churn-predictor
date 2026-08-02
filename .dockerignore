@@ -1,0 +1,33 @@
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.git/
+.gitignore
+.github/
+
+# Not needed to serve predictions - see requirements-api.txt
+data/
+notebooks/
+reports/figures/
+*.ipynb
+
+# Test/dev-only files
+tests/
+requirements.txt
+
+# Local/editor/docs
+.env
+.envrc
+.vscode/
+.idea/
+README.md
+LICENSE
+docker-compose.yml
+Dockerfile
+.dockerignore
