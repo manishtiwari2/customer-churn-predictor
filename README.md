@@ -162,7 +162,7 @@ showing the prediction, churn probability, and confidence. It calls the same
 `/predict` endpoint documented below — no separate backend.
 
 <p align="center">
-  <img src="docs/screenshots/app_prediction.png" alt="Web UI showing a churn prediction result" width="420">
+  <img src="docs/screenshots/app_prediction.png" alt="Web UI showing a churn prediction result" width="860">
 </p>
 
 <p align="center">
