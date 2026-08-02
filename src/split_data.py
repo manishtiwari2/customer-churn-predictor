@@ -57,9 +57,7 @@ def split_train_test(
         random_state=random_state,
         stratify=df[target_column],
     )
-    logger.info(
-        "Split dataset into %d train rows and %d test rows", len(train_df), len(test_df)
-    )
+    logger.info("Split dataset into %d train rows and %d test rows", len(train_df), len(test_df))
     return train_df, test_df
 
 

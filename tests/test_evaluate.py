@@ -94,9 +94,7 @@ def test_plot_feature_importance_saves_a_file(tmp_path):
 
     save_path = tmp_path / "feature_importance.png"
 
-    plot_feature_importance(
-        StubModel(), ["feature_a", "feature_b", "feature_c"], save_path
-    )
+    plot_feature_importance(StubModel(), ["feature_a", "feature_b", "feature_c"], save_path)
 
     assert save_path.exists()
     assert save_path.stat().st_size > 0

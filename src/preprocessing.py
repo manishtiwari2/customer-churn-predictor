@@ -134,9 +134,7 @@ def separate_target(
     y = df[target_column].map(TARGET_MAP)
     if y.isnull().any():
         unmapped = df.loc[y.isnull(), target_column].unique().tolist()
-        raise ValueError(
-            f"Unrecognized values in target column '{target_column}': {unmapped}"
-        )
+        raise ValueError(f"Unrecognized values in target column '{target_column}': {unmapped}")
     X = df.drop(columns=[target_column])
     logger.info("Separated target '%s' from %d feature columns", target_column, X.shape[1])
     return X, y.astype(int)

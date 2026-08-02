@@ -59,9 +59,7 @@ def add_average_monthly_spend(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.copy()
     safe_tenure = df["tenure"].astype(float).replace(0, np.nan)
-    df["AverageMonthlySpend"] = (df["TotalCharges"] / safe_tenure).fillna(
-        df["MonthlyCharges"]
-    )
+    df["AverageMonthlySpend"] = (df["TotalCharges"] / safe_tenure).fillna(df["MonthlyCharges"])
     return df
 
 
@@ -90,9 +88,7 @@ def add_is_long_term_customer(df: pd.DataFrame) -> pd.DataFrame:
     churn.
     """
     df = df.copy()
-    df["IsLongTermCustomer"] = (
-        df["tenure"] >= LONG_TERM_TENURE_THRESHOLD_MONTHS
-    ).astype(int)
+    df["IsLongTermCustomer"] = (df["tenure"] >= LONG_TERM_TENURE_THRESHOLD_MONTHS).astype(int)
     return df
 
 
@@ -218,9 +214,7 @@ def add_lifetime_value_approx(df: pd.DataFrame) -> pd.DataFrame:
     model to weigh.
     """
     df = df.copy()
-    df["LifetimeValueApprox"] = df["MonthlyCharges"] * (
-        df["tenure"] + LTV_PROJECTION_MONTHS
-    )
+    df["LifetimeValueApprox"] = df["MonthlyCharges"] * (df["tenure"] + LTV_PROJECTION_MONTHS)
     return df
 
 
