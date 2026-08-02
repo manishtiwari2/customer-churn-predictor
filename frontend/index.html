@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Churn Predictor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Customer Churn Predictor</h1>
+    <p>
+      Enter a customer's profile to estimate their churn risk. Powered by the
+      Random Forest model served at <code>/predict</code> — see
+      <a href="/docs">/docs</a> for the full API.
+    </p>
+  </header>
+
+  <main class="layout">
+    <form id="customer-form" class="card">
+      <div class="card-header">
+        <h2>Customer Profile</h2>
+        <button type="button" id="fill-example" class="link-button">Load example</button>
+      </div>
+
+      <fieldset>
+        <legend>Demographics</legend>
+        <div class="grid">
+          <label>Gender
+            <select name="Gender" required>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </label>
+          <label>Senior Citizen
+            <select name="SeniorCitizen" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label>Partner
+            <select name="Partner" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label>Dependents
+            <select name="Dependents" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Account</legend>
+        <div class="grid">
+          <label>Tenure (months)
+            <input type="number" name="tenure" min="0" max="72" value="12" required />
+          </label>
+          <label>Contract
+            <select name="Contract" required>
+              <option value="Month-to-month">Month-to-month</option>
+              <option value="One year">One year</option>
+              <option value="Two year">Two year</option>
+            </select>
+          </label>
+          <label>Paperless Billing
+            <select name="PaperlessBilling" required>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+          <label>Payment Method
+            <select name="PaymentMethod" required>
+              <option value="Electronic check">Electronic check</option>
+              <option value="Mailed check">Mailed check</option>
+              <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+              <option value="Credit card (automatic)">Credit card (automatic)</option>
+            </select>
+          </label>
+          <label>Monthly Charges ($)
+            <input type="number" name="MonthlyCharges" min="0" step="0.01" value="70.70" required />
+          </label>
+          <label>Total Charges ($)
+            <input type="number" name="TotalCharges" min="0" step="0.01" value="848.40" required />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Services</legend>
+        <div class="grid">
+          <label>Phone Service
+            <select name="PhoneService" required>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+          <label>Multiple Lines
+            <select name="MultipleLines" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+              <option value="No phone service">No phone service</option>
+            </select>
+          </label>
+          <label>Internet Service
+            <select name="InternetService" required>
+              <option value="Fiber optic">Fiber optic</option>
+              <option value="DSL">DSL</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+          <label>Online Security
+            <select name="OnlineSecurity" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </label>
+          <label>Online Backup
+            <select name="OnlineBackup" required>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </label>
+          <label>Device Protection
+            <select name="DeviceProtection" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </label>
+          <label>Tech Support
+            <select name="TechSupport" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </label>
+          <label>Streaming TV
+            <select name="StreamingTV" required>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </label>
+          <label>Streaming Movies
+            <select name="StreamingMovies" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="predict-button">Predict Churn</button>
+      </div>
+    </form>
+
+    <aside class="card result-card" id="result-card" aria-live="polite">
+      <h2>Prediction</h2>
+      <div id="result-placeholder" class="placeholder">
+        Fill out the form and click <strong>Predict Churn</strong> to see a result.
+      </div>
+      <div id="result-content" class="hidden">
+        <div id="result-badge" class="badge"></div>
+        <div class="metric">
+          <span class="metric-label">Churn probability</span>
+          <div class="probability-bar">
+            <div id="probability-fill" class="probability-fill"></div>
+          </div>
+          <span id="probability-value" class="metric-value"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Confidence</span>
+          <span id="confidence-value" class="metric-value"></span>
+        </div>
+      </div>
+      <div id="result-error" class="error hidden"></div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

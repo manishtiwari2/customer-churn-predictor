@@ -46,6 +46,23 @@ def test_root_returns_service_info():
     body = response.json()
     assert body["message"] == "Customer Churn Prediction API"
     assert body["docs_url"] == "/docs"
+    assert body["app_url"] == "/app"
+
+
+def test_app_serves_frontend_html():
+    response = client.get("/app")
+
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "Customer Churn Predictor" in response.text
+
+
+def test_static_assets_are_served():
+    response = client.get("/static/styles.css")
+    assert response.status_code == 200
+
+    response = client.get("/static/app.js")
+    assert response.status_code == 200
 
 
 def test_health_reports_artifacts_loaded():

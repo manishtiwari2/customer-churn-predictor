@@ -9,9 +9,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from api.routes import router
+from src.config import FRONTEND_DIR
 from src.logger import get_logger
 from src.predict import load_model, load_preprocessor
 
@@ -39,6 +41,14 @@ app = FastAPI(
 )
 
 app.include_router(router)
+
+app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR / "static")), name="static")
+
+
+@app.get("/app", include_in_schema=False)
+def serve_frontend() -> FileResponse:
+    """Serve the demo web UI (frontend/index.html) that calls /predict."""
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.exception_handler(RequestValidationError)

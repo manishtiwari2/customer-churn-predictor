@@ -56,6 +56,9 @@ customer-churn-predictor/
 │   ├── best_model.pkl
 │   ├── model_metadata.json
 │   └── preprocessing_artifacts.json
+├── frontend/                  # Static demo UI, served at /app
+│   ├── index.html
+│   └── static/                #   styles.css, app.js
 ├── data/                      # Raw + processed datasets
 ├── notebooks/                 # EDA / feature-engineering / model-training notebooks
 ├── reports/                   # Write-ups, figures, model card
@@ -112,6 +115,7 @@ uvicorn api.app:app --host 0.0.0.0 --port 8000 --reload
 
 Then open:
 
+- Web UI: <http://localhost:8000/app>
 - Swagger UI: <http://localhost:8000/docs>
 - ReDoc: <http://localhost:8000/redoc>
 - Health check: <http://localhost:8000/health>
@@ -150,11 +154,28 @@ pre-commit install     # run hooks automatically on every commit
 CI (`.github/workflows/ci.yml`) runs Ruff, a Black format check, and the full
 test suite on every push/PR to `main`.
 
+## Web UI
+
+A small static frontend (`frontend/`) is served at `/app`: a form covering
+every `CustomerFeatures` field, a "Load example" button, and a result panel
+showing the prediction, churn probability, and confidence. It calls the same
+`/predict` endpoint documented below — no separate backend.
+
+<p align="center">
+  <img src="docs/screenshots/app_ui.png" alt="Customer Churn Predictor web UI form" width="420">
+  <img src="docs/screenshots/app_prediction.png" alt="Web UI showing a churn prediction result" width="420">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/swagger_ui.png" alt="Swagger UI at /docs" width="860">
+</p>
+
 ## API Endpoints
 
 | Method | Path | Description |
 |---|---|---|
 | GET | `/` | Service info |
+| GET | `/app` | Web UI |
 | GET | `/health` | Health check + artifact-loaded status |
 | POST | `/predict` | Predict churn for a single customer |
 | POST | `/predict/batch` | Predict churn for a batch of customers |

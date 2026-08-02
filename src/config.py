@@ -37,6 +37,8 @@ TEST_DATA_PATH: Path = PROCESSED_DATA_DIR / "test.csv"
 REPORTS_DIR: Path = PROJECT_ROOT / "reports"
 FIGURES_DIR: Path = REPORTS_DIR / "figures"
 
+FRONTEND_DIR: Path = PROJECT_ROOT / "frontend"
+
 MODELS_DIR: Path = Path(_env("MODELS_DIR", str(PROJECT_ROOT / "models")))
 PREPROCESSOR_PATH: Path = MODELS_DIR / "preprocessor.pkl"
 PREPROCESSING_ARTIFACTS_PATH: Path = MODELS_DIR / "preprocessing_artifacts.json"

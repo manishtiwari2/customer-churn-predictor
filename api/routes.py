@@ -37,6 +37,7 @@ def read_root() -> RootResponse:
         message="Customer Churn Prediction API",
         docs_url="/docs",
         health_url="/health",
+        app_url="/app",
     )
 
 

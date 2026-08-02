@@ -18,6 +18,7 @@ RUN pip install --no-cache-dir -r requirements-api.txt
 COPY src/ ./src/
 COPY api/ ./api/
 COPY models/ ./models/
+COPY frontend/ ./frontend/
 
 EXPOSE 8000
 

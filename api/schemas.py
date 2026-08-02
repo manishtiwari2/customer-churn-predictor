@@ -114,6 +114,7 @@ class RootResponse(BaseModel):
     message: str
     docs_url: str
     health_url: str
+    app_url: str
 
 
 class HealthResponse(BaseModel):
